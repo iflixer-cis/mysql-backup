@@ -1,0 +1,11 @@
+[Unit]
+Description=MySQL backup %i
+After=mysql.service network-online.target
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+UMask=0077
+TimeoutStartSec=6h
+ExecStart=/usr/local/sbin/cis-backup %i
